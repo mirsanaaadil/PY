@@ -43,5 +43,9 @@ step5: pushing and connecting git
     git commit -m "commit" (Saves the version)
     git push -u origin main (Uploads it)
 
-now it shows a new dashboard with branches and the files you created in vscode main.py file and your "Commit History"
-  
+now it shows a new dashboard with branches and the files you created in vscodeo main.py file and your "Commit History"
+    if you did any changes in the code
+    git add .
+    git commit -m "Fixed a bug"
+    git push
+paste these.
