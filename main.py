@@ -43,7 +43,7 @@ def view_notes():
             print(f"ID: {row[0]} | Title: {row[1]}")
             print(f"Date: {row[3]}")
             print(f"Content: {row[2]}")
-            print("\n============================")
+            print("-" * 30)
 
 def search_notes():
     print("\n--- Search Notes ---")
