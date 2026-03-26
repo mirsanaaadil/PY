@@ -1,7 +1,6 @@
 import sqlite3
 from datetime import datetime
 
-# STEP 3: Database Logic
 def init_db():
     """Initializes the database and creates the notes table if it doesn't exist."""
     with sqlite3.connect('notes.db') as conn:
@@ -16,12 +15,11 @@ def init_db():
         ''')
         conn.commit()
 
-# STEP 2: Logic for "Add a note"
 def add_note():
-    print("\n--- Add a New Note ---")
+    print("\n Add a New Note ")
     title = input("Enter Title: ")
     content = input("Enter Content: ")
-    created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    created_at = datetime.now()
     
     with sqlite3.connect('notes.db') as conn:
         cursor = conn.cursor()
@@ -30,7 +28,6 @@ def add_note():
         conn.commit()
     print(" Note saved successfully!")
 
-# STEP 2: Logic for "View all notes"
 def view_notes():
     print("\n--- All Saved Notes ---")
     with sqlite3.connect('notes.db') as conn:
@@ -46,9 +43,8 @@ def view_notes():
             print(f"ID: {row[0]} | Title: {row[1]}")
             print(f"Date: {row[3]}")
             print(f"Content: {row[2]}")
-            print("-" * 30)
+            print("\n============================")
 
-# STEP 2: Logic for "Search notes"
 def search_notes():
     print("\n--- Search Notes ---")
     query = input("Enter a keyword to search in titles: ")
@@ -63,7 +59,6 @@ def search_notes():
             for row in rows:
                 print(f"ID: {row[0]} | Title: {row[1]} | Content: {row[2]}")
 
-# STEP 2: Logic for "Delete a note"
 def delete_note():
     print("\n--- Delete a Note ---")
     note_id = input("Enter the ID of the note you want to delete: ")
@@ -80,9 +75,8 @@ def delete_note():
         else:
             print(" Error: No note found with that ID.")
 
-# STEP 4: Program Menu Example
 def main():
-    init_db()  # Ensure database is ready before the menu starts
+    init_db() 
     while True:
         print("\n============================")
         print("  Notes Management System")
